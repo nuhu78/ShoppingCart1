@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="UTF-8">
+     <title>Shopping Cart Project</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-blue-600 text-white p-4 flex justify-between items-center">
+        <h1 class="text-2xl font-bold">Simple Shopping Cart</h1>
+
+        <div class="relative">
+            <button id="cart-btn" class="bg-white text-blue-600 px-4 py-2 rounded-md font-bold">
+                Cart (<span id="cart-count">0</span>)
+            </button>
+        </div>
+    </header>
+       <!-- Product List -->
+    <section class="container mx-auto mt-8 px-4">
+        <h2 class="text-2xl font-bold mb-4">Products</h2>
+        <div id="product-list" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+<!-- Cart Section -->
+    <section id="cart-section" class="hidden container mx-auto mt-8 px-4">
+        <h2 class="text-2xl font-bold mb-4">Your Cart</h2>
+
+        <table class="w-full bg-white shadow-md rounded-lg">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="p-3">Product</th>
+                    <th class="p-3">Price</th>
+                    <th class="p-3">Quantity</th>
+                    <th class="p-3">Total</th>
+                    <th class="p-3">Action</th>
+                </tr>
+            </thead>
+            <tbody id="cart-items"></tbody>
+        </table>
+
+        <div class="flex justify-between mt-4">
+            <button id="clear-cart" class="bg-red-500 text-white px-4 py-2 rounded-lg">Clear Cart</button>
+
+            <h3 class="text-xl font-bold">Grand Total: $<span id="grand-total">0.00</span></h3>
+        </div>
+        
+        <!-- Promo code -->
+        <div class="mt-4 flex items-center gap-2">
+            <input id="promo-code" type="text" placeholder="Enter promo code" class="border rounded px-3 py-2 w-2/3">
+            <button id="apply-promo" class="bg-green-600 text-white px-3 py-2 rounded-md">Apply Promo Code</button>
+            <button id="remove-promo" class="ml-2 bg-gray-300 text-gray-800 px-3 py-2 rounded-md hidden">Remove Promo</button>
+        </div>
+        <div id="promo-message" class="mt-2 text-sm text-red-600"></div>
+    </section>
+      <script src="./js/products.js"></script>
+       <script src="./js/cart.js"></script>
+    <script src="./js/ui.js"></script>
+</body>
+</html>
